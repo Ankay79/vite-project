@@ -22,14 +22,16 @@ function ChatMessage({ message }) {
     const audio = audioRef.current
     if (!audio) return
 
-    if (isPlaying) {
-      audio.pause()
-    } else {
-      audio.play()
-      audio.onended = () => setIsPlaying(false)
-    }
-    setIsPlaying(!isPlaying)
-  }, [isPlaying])
+    setIsPlaying(prev => {
+      if (prev) {
+        audio.pause()
+      } else {
+        audio.play()
+        audio.onended = () => setIsPlaying(false)
+      }
+      return !prev
+    })
+  }, [])
 
   if (isSystem) {
     return (
